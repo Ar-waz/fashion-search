@@ -1,0 +1,202 @@
+{
+  "pagination": {
+    "currentPage": 1,
+    "totalPages": 1
+  },
+  "searchHits": {
+    "productList": [
+      {
+        "id": "1245648007",
+        "productName": "Loose Fit Half-Zip Sweatshirt",
+        "colorName": "Black",
+        "prices": [
+          {
+            "formattedPrice": "$41.99",
+            "maxPrice": 41.99,
+            "minPrice": 41.99,
+            "price": 41.99,
+            "priceType": "redPrice"
+          },
+          {
+            "formattedPrice": "$49.99",
+            "maxPrice": 49.99,
+            "minPrice": 49.99,
+            "price": 49.99,
+            "priceType": "whitePrice"
+          }
+        ],
+        "productImage": "https://image.hm.com/assets/hm/da/29/da29f6c6eb564628797cddb554dc96cb8377650e.jpg",
+        "url": "/en_ca/productpage.1245648007.html",
+        "removed": false
+      },
+      {
+        "id": "1245648005",
+        "productName": "Loose Fit Half-Zip Sweatshirt",
+        "colorName": "Gray melange",
+        "prices": [
+          {
+            "formattedPrice": "$41.99",
+            "maxPrice": 41.99,
+            "minPrice": 41.99,
+            "price": 41.99,
+            "priceType": "redPrice"
+          },
+          {
+            "formattedPrice": "$49.99",
+            "maxPrice": 49.99,
+            "minPrice": 49.99,
+            "price": 49.99,
+            "priceType": "whitePrice"
+          }
+        ],
+        "productImage": "https://image.hm.com/assets/hm/1d/9c/1d9cad8c0834c59489037805c885fb5d5a240e2f.jpg",
+        "url": "/en_ca/productpage.1245648005.html",
+        "removed": false
+      },
+      {
+        "id": "1353878012",
+        "productName": "Relaxed-Fit Half-Zip Sweatshirt",
+        "colorName": "Red",
+        "prices": [
+          {
+            "formattedPrice": "$41.99",
+            "maxPrice": 41.99,
+            "minPrice": 41.99,
+            "price": 41.99,
+            "priceType": "redPrice"
+          },
+          {
+            "formattedPrice": "$49.99",
+            "maxPrice": 49.99,
+            "minPrice": 49.99,
+            "price": 49.99,
+            "priceType": "whitePrice"
+          }
+        ],
+        "productImage": "https://image.hm.com/assets/hm/a4/c5/a4c5ab60d465f28e4afaa91e187a0ff18a8df387.jpg",
+        "url": "/en_ca/productpage.1353878012.html",
+        "removed": false
+      },
+      {
+        "id": "1353878013",
+        "productName": "Relaxed-Fit Half-Zip Sweatshirt",
+        "colorName": "Cream",
+        "prices": [
+          {
+            "formattedPrice": "$41.99",
+            "maxPrice": 41.99,
+            "minPrice": 41.99,
+            "price": 41.99,
+            "priceType": "redPrice"
+          },
+          {
+            "formattedPrice": "$49.99",
+            "maxPrice": 49.99,
+            "minPrice": 49.99,
+            "price": 49.99,
+            "priceType": "whitePrice"
+          }
+        ],
+        "productImage": "https://image.hm.com/assets/hm/96/bc/96bc973f531e4c5efc0aa154d883ba094073e76d.jpg",
+        "url": "/en_ca/productpage.1353878013.html",
+        "removed": false
+      },
+      {
+        "id": "1353878010",
+        "productName": "Relaxed-Fit Half-Zip Sweatshirt",
+        "colorName": "Light gray melange",
+        "prices": [
+          {
+            "formattedPrice": "$41.99",
+            "maxPrice": 41.99,
+            "minPrice": 41.99,
+            "price": 41.99,
+            "priceType": "redPrice"
+          },
+          {
+            "formattedPrice": "$49.99",
+            "maxPrice": 49.99,
+            "minPrice": 49.99,
+            "price": 49.99,
+            "priceType": "whitePrice"
+          }
+        ],
+        "productImage": "https://image.hm.com/assets/hm/19/31/1931242151546f85621e8cea95b21896978e5e76.jpg",
+        "url": "/en_ca/productpage.1353878010.html",
+        "removed": false
+      },
+      {
+        "id": "1323042005",
+        "productName": "Quick Dry Running Half Tights",
+        "colorName": "Cobalt blue/NYC",
+        "prices": [
+          {
+            "formattedPrice": "$41.99",
+            "maxPrice": 41.99,
+            "minPrice": 41.99,
+            "price": 41.99,
+            "priceType": "redPrice"
+          },
+          {
+            "formattedPrice": "$49.99",
+            "maxPrice": 49.99,
+            "minPrice": 49.99,
+            "price": 49.99,
+            "priceType": "whitePrice"
+          }
+        ],
+        "productImage": "https://image.hm.com/assets/hm/0f/b2/0fb2178844210fbb99fff2cbac04e3bced0b2b92.jpg",
+        "url": "/en_ca/productpage.1323042005.html",
+        "removed": false
+      },
+      {
+        "id": "1353878002",
+        "productName": "Relaxed-Fit Half-Zip Sweatshirt",
+        "colorName": "Cream",
+        "prices": [
+          {
+            "formattedPrice": "$39.99",
+            "maxPrice": 39.99,
+            "minPrice": 39.99,
+            "price": 39.99,
+            "priceType": "redPrice"
+          },
+          {
+            "formattedPrice": "$49.99",
+            "maxPrice": 49.99,
+            "minPrice": 49.99,
+            "price": 49.99,
+            "priceType": "whitePrice"
+          }
+        ],
+        "productImage": "https://image.hm.com/assets/hm/47/35/47356ba4f5c7d24a92473480e28d3aeabb3ae269.jpg",
+        "url": "/en_ca/productpage.1353878002.html",
+        "removed": false
+      },
+      {
+        "id": "1361487002",
+        "productName": "Rugby Sweatshirt",
+        "colorName": "Dark red",
+        "prices": [
+          {
+            "formattedPrice": "$13.49",
+            "maxPrice": 13.49,
+            "minPrice": 13.49,
+            "price": 13.49,
+            "priceType": "redPrice"
+          },
+          {
+            "formattedPrice": "$14.99",
+            "maxPrice": 14.99,
+            "minPrice": 14.99,
+            "price": 14.99,
+            "priceType": "whitePrice"
+          }
+        ],
+        "productImage": "https://image.hm.com/assets/hm/51/22/51228170daf7a913308e8034c0b659f108140124.jpg",
+        "url": "/en_ca/productpage.1361487002.html",
+        "removed": false
+      }
+    ]
+  }
+}

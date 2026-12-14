@@ -39,5 +39,17 @@ def test_one_failing_store_does_not_break_search():
     assert [p.store for p in results] == ["OK"]
 
 
+def test_drops_results_that_do_not_match_the_query():
+    loose = FakeStore(
+        "Loose",
+        [
+            product("Loose", 30.0),
+            Product(store="Loose", name="Rugby Sweatshirt", price=13.49, currency="CAD", url="https://example.com"),
+        ],
+    )
+
+    assert [p.name for p in search("quarter zip", stores=[loose])] == ["Quarter Zip"]
+
+
 def test_blank_query_returns_nothing():
     assert search("   ", stores=[FakeStore("A", [product("A", 10.0)])]) == []
