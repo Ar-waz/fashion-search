@@ -54,11 +54,12 @@ pytest                           # run the tests
 fashion-search "quarter zip"     # run a search
 ```
 
-The store adapters are stubs for now, so a search currently returns no results.
+Only H&M is implemented so far; the other stores are stubs and return no results yet.
 
 ## Roadmap
 
-- [ ] Implement the H&M, Zara, Abercrombie & Fitch and Hollister adapters
+- [x] H&M adapter
+- [ ] Zara, Abercrombie & Fitch and Hollister adapters
 - [ ] Normalise prices across currencies
 - [ ] Cache results to avoid hitting stores repeatedly
 - [ ] Filters: price range, size, colour, gender

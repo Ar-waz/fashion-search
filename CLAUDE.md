@@ -33,4 +33,5 @@ fashion-search "quarter zip"
 
 ## Status
 
-Early stage: the four store adapters are stubs that raise `NotImplementedError`, so searches currently return nothing. The search/merge pipeline and its tests are in place.
+- **H&M: done.** Calls the JSON API behind H&M's own search page (`api.hm.com/search-services/v1/{market}/search/resultpage`; its robots.txt allows all). The www2.hm.com website is bot-protected, so don't scrape its HTML. The API gives no currency code, so currency is mapped from the market (`CURRENCIES` in `hm.py`). Price is the sale `redPrice` when there is one, else `whitePrice`. Tests use `tests/fixtures/hm_search_quarter_zip.json`, a trimmed real response.
+- Zara, Abercrombie & Fitch and Hollister are still stubs that raise `NotImplementedError`.
