@@ -20,6 +20,9 @@ query ──► search() ──┬──► H&M adapter        ──┐
 - Each store has an **adapter** (`src/fashion_search/stores/`) that knows how to search that one store and convert its results into a common `Product` (store, name, price, currency, url, image).
 - `search()` calls all adapters **in parallel**, so the total wait is about as long as the slowest store, not the sum of all of them.
 - A store that fails or times out is logged and skipped; it never breaks the whole search.
+- Each item appears once, with all its colors listed, rather than once per color.
+- Store search engines are loose (searching "quarter zip" on H&M also returns polo shirts and sweatsuits), so results whose name doesn't actually match the query are filtered out. Equivalent wordings like "quarter zip", "half-zip" and "1/4 zip" count as the same thing.
+- Prices are in CAD from each store's Canadian site.
 
 Adding a new store means writing one adapter class and adding it to `ALL_STORES`.
 
@@ -30,6 +33,7 @@ fashion-search/
 ├── src/fashion_search/
 │   ├── models.py        # Product dataclass shared by every store
 │   ├── search.py        # Runs all stores in parallel and merges results
+│   ├── relevance.py     # Filters out results that don't match the query
 │   ├── cli.py           # Command-line entry point
 │   └── stores/
 │       ├── base.py      # Store interface

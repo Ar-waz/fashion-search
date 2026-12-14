@@ -16,9 +16,15 @@ from fashion_search.stores.base import Store
 API_URL = "https://api.hm.com/search-services/v1/{market}/search/resultpage"
 SITE_URL = "https://www2.hm.com"
 USER_AGENT = "fashion-search/0.1"
+PAGE_SIZE = 72  # the largest page size the API accepts (96+ returns 422)
+
+# H&M article ids are a 7-digit product code followed by a 3-digit color code:
+# 1353878009 and 1353878001 are the same sweatshirt in two colors.
+PRODUCT_CODE_LENGTH = 7
 
 # The API returns prices without a currency code, so it is fixed per market.
 CURRENCIES = {
+    "en_ca": "CAD",
     "en_us": "USD",
     "en_gb": "GBP",
 }
@@ -27,19 +33,25 @@ CURRENCIES = {
 class HM(Store):
     name = "H&M"
 
-    def __init__(self, market: str = "en_us", limit: int = 36, timeout: float = 10.0):
+    def __init__(self, market: str = "en_ca", max_pages: int = 3, timeout: float = 10.0):
         if market not in CURRENCIES:
             raise ValueError(f"Unsupported H&M market {market!r}; choose from {sorted(CURRENCIES)}")
         self.market = market
-        self.limit = limit
+        self.max_pages = max_pages
         self.timeout = timeout
 
     def search(self, query: str) -> list[Product]:
-        return parse_results(self._fetch(query), currency=CURRENCIES[self.market])
+        items: list[dict[str, Any]] = []
+        for page in range(1, self.max_pages + 1):
+            data = self._fetch_page(query, page)
+            items.extend(data.get("searchHits", {}).get("productList", []))
+            if not data.get("pagination", {}).get("nextPageNum"):
+                break
+        return parse_items(items, currency=CURRENCIES[self.market])
 
-    def _fetch(self, query: str) -> dict[str, Any]:
+    def _fetch_page(self, query: str, page: int) -> dict[str, Any]:
         params = urllib.parse.urlencode(
-            {"touchPoint": "DESKTOP", "query": query, "page": 1, "pageSize": self.limit}
+            {"touchPoint": "DESKTOP", "query": query, "page": page, "pageSize": PAGE_SIZE}
         )
         request = urllib.request.Request(
             f"{API_URL.format(market=self.market)}?{params}",
@@ -49,23 +61,33 @@ class HM(Store):
             return json.load(response)
 
 
-def parse_results(data: dict[str, Any], currency: str) -> list[Product]:
-    """Convert an H&M search API response into Products."""
-    products = []
-    for item in data.get("searchHits", {}).get("productList", []):
+def parse_items(items: list[dict[str, Any]], currency: str) -> list[Product]:
+    """Convert H&M search hits into Products, one per item with all its colors.
+
+    Keeps H&M's ranking order (by each item's first-ranked color).
+    """
+    groups: dict[str, list[tuple[dict[str, Any], float]]] = {}
+    for item in items:
         if item.get("removed"):
             continue
         price = _current_price(item.get("prices", []))
         if price is None:
             continue
+        groups.setdefault(item["id"][:PRODUCT_CODE_LENGTH], []).append((item, price))
+
+    products = []
+    for variants in groups.values():
+        cheapest, price = min(variants, key=lambda v: v[1])
+        colors = dict.fromkeys(v["colorName"] for v, _ in variants if v.get("colorName"))
         products.append(
             Product(
                 store=HM.name,
-                name=item["productName"],
+                name=cheapest["productName"],
                 price=price,
                 currency=currency,
-                url=urllib.parse.urljoin(SITE_URL, item["url"]),
-                image_url=item.get("productImage"),
+                url=urllib.parse.urljoin(SITE_URL, cheapest["url"]),
+                image_url=cheapest.get("productImage"),
+                colors=tuple(colors),
             )
         )
     return products
